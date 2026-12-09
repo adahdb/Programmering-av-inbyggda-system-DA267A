@@ -43,6 +43,8 @@ static void IRAM_ATTR buttonPress_handler(void *arg) {
         if (current_string == NUMBER_OF_STRINGS) {
             current_string = 0;   // all strings tuned, start over
         }
+        // start a new measurement window for the new string
+        resetSampling();
     }
 
     // reactivate interrupts for that pin

@@ -12,7 +12,7 @@ The code was to be split into modules. `sampler` starts and stops the sampling, 
 
 A periodic `esp_timer` calls the sampling function 6000 times a second, and each call reads ADC1 on GPIO32. The centre level is not a fixed value but the average of the samples in the previous window, so it follows the microphone's DC offset by itself. Crossings in both directions are counted, and the frequency is the number of crossings divided by twice the time between the first and last sample, measured with `esp_timer_get_time()`.
 
-Every second the main loop reads the frequency, turns it into a note name, prints the string, target, frequency and note on the serial monitor, sets the LEDs and starts a new measurement window, while the timer keeps sampling. The button interrupt reacts on the falling edge, ignores presses closer than 250 ms to the last one, and steps to the next string. Both LEDs flash at start-up to show that the tuner is ready. The button does not restart the current measurement window, which the lab text also asked for.
+Every second the main loop reads the frequency, turns it into a note name, prints the string, target, frequency and note on the serial monitor, sets the LEDs and starts a new measurement window, while the timer keeps sampling. The button interrupt reacts on the falling edge, ignores presses closer than 250 ms to the last one, steps to the next string and starts a new measurement window. Both LEDs flash at start-up to show that the tuner is ready.
 
 ## How it works
 
